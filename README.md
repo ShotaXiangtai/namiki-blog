@@ -2,7 +2,7 @@
 
 並木秀作の個人ブログです。  
 白と余白を大切にしたシンプルで清潔感のあるデザインを採用し、Astro で構築された超高速な静的ブログです。  
-カスタムドメイン **[https://blog.vcmc.jp/](https://blog.vcmc.jp/)**（GitHub Pages）にて自動公開・運用されています。
+カスタムドメイン **[https://blog.vcmc.jp/](https://blog.vcmc.jp/)**（Cloudflare）にて自動公開・運用されています。
 
 ---
 
