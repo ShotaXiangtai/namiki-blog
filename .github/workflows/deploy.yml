@@ -21,6 +21,8 @@ jobs:
   build:
     name: Build Astro Site
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,6 +40,16 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+
+      # Cloudflare（Workers の静的アセット＝今の Cloudflare Pages）にも公開する（設定は wrangler.jsonc）。
+      # リポジトリの Secrets に CLOUDFLARE_API_TOKEN が無いあいだは飛ばす
+      - name: Cloudflare に公開
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4.169.0 deploy
+
+      - name: API トークンが無いので Cloudflare への公開を飛ばす
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::リポジトリの Secrets に CLOUDFLARE_API_TOKEN が無いので、Cloudflare への公開を飛ばしました"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

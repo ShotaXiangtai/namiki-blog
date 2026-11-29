@@ -1,0 +1,17 @@
+// blog.vcmc.jp を Cloudflare（Workers の静的アセット＝今の Cloudflare Pages）で公開する設定。
+// main に push したときと毎時 0 分（予約投稿の公開）に、GitHub Actions（.github/workflows/deploy.yml）が
+// Astro でビルドし（dist/）、`wrangler deploy` で公開する。
+{
+  "name": "namiki-blog",
+  // Cloudflare のアカウント（公開されても困らない番号）
+  "account_id": "80d3e52b6dc7cc3455e45800d07edefd",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Astro のビルド結果（npm run build で作られる）
+    "directory": "./dist",
+    // 無いページは 404.html を 404 で返す
+    "not_found_handling": "404-page",
+    // /posts/foo は /posts/foo/ に転送する（Astro のページはフォルダ + index.html）
+    "html_handling": "auto-trailing-slash"
+  }
+}
